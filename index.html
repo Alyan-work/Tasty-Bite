@@ -31,6 +31,7 @@
             </a>
         </button>
     </div>
+
 </header>
 
 <!-- HERO SECTION -->
@@ -84,7 +85,7 @@
     <div class="about-container">
 
         <div class="about-img">
-            <img src="WhatsApp.png" alt="Delicious Food">
+            <img src="image/WhatsApp.png" alt="Delicious Food">
             <div class="about-badge">
                 <h3>10+</h3>
                 <p>Years Experience</p>
@@ -395,9 +396,10 @@ function scrollToTop() {
         updateCart();
     }
 
+// Search Food
+let searchInput = document.getElementById("search");
 
-    // Search Food
-    let searchInput = document.getElementById("search");
+    if (searchInput) {
 
     searchInput.addEventListener("input", function() {
 
@@ -410,42 +412,52 @@ function scrollToTop() {
             let foodName = food.querySelector("h4").innerText.toLowerCase();
 
             if (foodName.includes(searchValue)) {
-
                 food.style.display = "";
-
             } else {
-
                 food.style.display = "none";
-
             }
 
         });
 
     });
 
+}
+
 
 
 
 
     
-const menuToggle = document.getElementById("menu-toggle");
-const navLinks = document.getElementById("nav-links");
+document.addEventListener("DOMContentLoaded", function() {
 
-menuToggle.addEventListener("click", function() {
-    navLinks.classList.toggle("active");
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
 
-    if (navLinks.classList.contains("active")) {
-        menuToggle.innerHTML = "✕";
-    } else {
-        menuToggle.innerHTML = "☰";
+    if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", function() {
+
+            navLinks.classList.toggle("active");
+
+            if (navLinks.classList.contains("active")) {
+                menuToggle.innerHTML = "✕";
+            } else {
+                menuToggle.innerHTML = "☰";
+            }
+
+        });
+
+        navLinks.querySelectorAll("a").forEach(function(link) {
+
+            link.addEventListener("click", function() {
+                navLinks.classList.remove("active");
+                menuToggle.innerHTML = "☰";
+            });
+
+        });
+
     }
-});
 
-navLinks.querySelectorAll("a").forEach(function(link) {
-    link.addEventListener("click", function() {
-        navLinks.classList.remove("active");
-        menuToggle.innerHTML = "☰";
-    });
 });
 </script>
 

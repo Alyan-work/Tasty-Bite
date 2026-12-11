@@ -752,11 +752,11 @@ function scrollToTop() {
         updateCart();
     }
 
+// Search Food
+let searchInput = document.getElementById("search");
 
-    // Search Food
-    let searchInput = document.getElementById("search");
-
-    searchInput.addEventListener("input", function() {
+    
+    if(searchInput.addEventListener("input", function()) {
 
         let searchValue = searchInput.value.toLowerCase();
 
@@ -767,24 +767,36 @@ function scrollToTop() {
             let foodName = food.querySelector("h4").innerText.toLowerCase();
 
             if (foodName.includes(searchValue)) {
-
                 food.style.display = "";
-
             } else {
-
                 food.style.display = "none";
-
             }
 
         });
 
     });
 
+}
 
+    const menuToggle = document.getElementById("menu-toggle");
+const navLinks = document.getElementById("nav-links");
 
+menuToggle.addEventListener("click", function() {
+    navLinks.classList.toggle("active");
 
+    if (navLinks.classList.contains("active")) {
+        menuToggle.innerHTML = "✕";
+    } else {
+        menuToggle.innerHTML = "☰";
+    }
+});
 
-    
+navLinks.querySelectorAll("a").forEach(function(link) {
+    link.addEventListener("click", function() {
+        navLinks.classList.remove("active");
+        menuToggle.innerHTML = "☰";
+    });
+});
 
 </script>
 
